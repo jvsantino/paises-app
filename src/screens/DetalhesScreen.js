@@ -4,7 +4,7 @@ import { Button, Card, Divider, List } from 'react-native-paper';
 import { useFavoritos } from '../context/FavoritosContext';
 import { formatarNumero, juntarNomes, traduzirRegiao } from '../utils/formatar';
 
-export default function DetalhesScreen({ route }) {
+export default function DetalhesScreen({ route, navigation }) {
   // O país chega pela rota, enviado pela tela anterior no navigate
   const { pais } = route.params;
   const { ehFavorito, alternarFavorito } = useFavoritos();
@@ -41,6 +41,16 @@ export default function DetalhesScreen({ route }) {
         style={styles.botao}
       >
         {favorito ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}
+      </Button>
+
+      {/* Abre o formulário de cadastro de viagem já com este país */}
+      <Button
+        mode="contained-tonal"
+        icon="airplane"
+        onPress={() => navigation.navigate('ViagemForm', { pais })}
+        style={styles.botao}
+      >
+        Registrar viagem
       </Button>
 
       <Card>

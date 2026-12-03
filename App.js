@@ -9,6 +9,8 @@ import { FavoritosProvider, useFavoritos } from './src/context/FavoritosContext'
 import ListaScreen from './src/screens/ListaScreen';
 import DetalhesScreen from './src/screens/DetalhesScreen';
 import FavoritosScreen from './src/screens/FavoritosScreen';
+import ViagensScreen from './src/screens/ViagensScreen';
+import ViagemFormScreen from './src/screens/ViagemFormScreen';
 
 // Tema do React Native Paper com as cores do app
 const temaPaper = {
@@ -29,7 +31,7 @@ const { LightTheme: temaNavegacao } = adaptNavigationTheme({
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
 
-// Abas da parte de baixo: lista de países e favoritos
+// Abas da parte de baixo: países, favoritos e viagens
 function Abas() {
   const { favoritos } = useFavoritos();
 
@@ -61,6 +63,17 @@ function Abas() {
           ),
         }}
       />
+      <Tab.Screen
+        name="Viagens"
+        component={ViagensScreen}
+        options={{
+          title: 'Minhas viagens',
+          tabBarLabel: 'Viagens',
+          tabBarIcon: ({ color, size }) => (
+            <MaterialCommunityIcons name="airplane" color={color} size={size} />
+          ),
+        }}
+      />
     </Tab.Navigator>
   );
 }
@@ -70,7 +83,7 @@ export default function App() {
     <PaperProvider theme={temaPaper}>
       <FavoritosProvider>
         <NavigationContainer theme={temaNavegacao}>
-          {/* A pilha fica por fora: as abas são a tela inicial e os detalhes abrem por cima */}
+          {/* A pilha fica por fora: as abas são a tela inicial, e detalhes e formulário abrem por cima */}
           <Stack.Navigator>
             <Stack.Screen
               name="Inicio"
@@ -81,6 +94,13 @@ export default function App() {
               name="Detalhes"
               component={DetalhesScreen}
               options={({ route }) => ({ title: route.params.pais.name })}
+            />
+            <Stack.Screen
+              name="ViagemForm"
+              component={ViagemFormScreen}
+              options={({ route }) => ({
+                title: route.params.viagem ? 'Editar viagem' : 'Nova viagem',
+              })}
             />
           </Stack.Navigator>
         </NavigationContainer>
